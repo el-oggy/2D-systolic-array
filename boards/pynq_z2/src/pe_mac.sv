@@ -13,7 +13,8 @@ module pe_mac #(
     parameter     MAC_IMPL   = "DSP", // "DSP", "LUT", "SHARED"
     parameter bit FREE_RUN_FORWARD = 1'b0,
     // Disable only when system-level operand/K bounds prove overflow impossible.
-    parameter bit TRACK_OVERFLOW = 1'b1
+    parameter bit TRACK_OVERFLOW = 1'b1,
+    parameter bit SKIP_ZERO = 1'b0
 )(
     input  wire                          clk,
     input  wire                          rst_n,      // Synchronous active-low reset
@@ -109,7 +110,7 @@ module pe_mac #(
                 a_q <= '0;
                 b_q <= '0;
             end
-            if (en && !clr_acc) begin
+            if (en && !clr_acc && (!SKIP_ZERO || (a_i != 0 && b_i != 0))) begin
                 acc_q <= next_acc;
                 if (signed_overflow)
                     overflow_q <= 1'b1; // Sticky flag

@@ -4,6 +4,8 @@
 
 <h1 align="center">⚡ Adaptive 2D Systolic Array Matrix Accelerator (DASA)</h1>
 
+The [Tiny TPU overlay](tiny_tpu/README.md) runs complete INT8 dense layers on PYNQ-Z2. Its directory includes the bitstream, hardware handoff, Python driver, ONNX dense-model compiler and Vivado rebuild scripts.
+
 <p align="center">
   <strong>High-Throughput Dual-Core 16×16 Spatial Processing Engine (512 MAC PEs) with Dynamic Tiling, Exact Signed INT8 Precision & Real-Time Edge Vision Acceleration on AMD Xilinx Zynq-7000 (PYNQ-Z2)</strong>
 </p>
