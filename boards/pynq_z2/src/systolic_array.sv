@@ -15,7 +15,8 @@ module systolic_array #(
     parameter     MAC_IMPL   = "DSP",
     parameter int DSP_PE_LIMIT = ARRAY_ROWS * ARRAY_COLS,
     parameter bit MASK_AT_INGRESS = 1'b0,
-    parameter bit TRACK_OVERFLOW = 1'b1
+    parameter bit TRACK_OVERFLOW = 1'b1,
+    parameter bit SKIP_ZERO = 1'b0
 )(
     input  wire                               clk,
     input  wire                               rst_n,
@@ -85,7 +86,8 @@ module systolic_array #(
                     .ACC_WIDTH  (ACC_WIDTH),
                     .MAC_IMPL   (PE_MAC_IMPL),
                     .FREE_RUN_FORWARD(MASK_AT_INGRESS),
-                    .TRACK_OVERFLOW(TRACK_OVERFLOW)
+                    .TRACK_OVERFLOW(TRACK_OVERFLOW),
+                    .SKIP_ZERO(SKIP_ZERO)
                 ) u_pe (
                     .clk        (clk),
                     .rst_n      (rst_n),
